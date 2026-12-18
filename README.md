@@ -7,7 +7,7 @@ IP, connected to PostgreSQL on RDS. GitHub Actions deploys on every push to `mai
 ## How a deploy works
 
 1. A push to `main` (or pressing Run workflow) starts `deploy.yml`.
-2. Terraform replaces the EC2 server with a new Ubuntu 24.04 one.
+2. Terraform replaces the EC2 server with a new Ubuntu 26.04 one.
 3. On first boot, `user_data.tpl` clones the latest backend, installs it and starts it as a service.
 4. The elastic IP `my_eip` is attached, so the URL never changes.
 5. The RDS database `database-1` is opened to the new server on port 5432.
@@ -53,14 +53,15 @@ the elastic IP: Terraform looks both up.
 
 ## Debugging
 
-With the lab's `vockey` key (AWS Details → Download PEM):
+Open a terminal on the server: 
+**EC2 → Instances → pundit → Connect → EC2 Instance Connect → Connect**
+Then run:
 
 ```bash
-ssh -i labsuser.pem ubuntu@<elastic-ip>
 sudo cat /var/log/pundit-setup.log  # install output
 sudo systemctl status pundit  # is the API running?
 cat ~/pundit-backend/server.log  # the API's own log
 ```
 
-If a deploy fails on leftovers from an earlier session, delete old `pundit` instances and the
-`pundit-sg` security group in the console and run the deploy again.
+If a deploy fails on leftovers from an earlier session, 
+delete old `pundit` instances and the `pundit-sg` security group in the console and run the deploy again.
