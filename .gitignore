@@ -1,0 +1,3 @@
+# Terraforms downloaded providers. Dont add terraform.tfstate here: deploy.yml commits it.
+.terraform/
+*.tfstate.backup
