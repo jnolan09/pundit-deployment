@@ -19,7 +19,7 @@ chown -R ubuntu:ubuntu /home/ubuntu/pundit-backend
 
 # App settings (only root can read and write)
 cat > /etc/pundit.env <<EOF
-DATABASE_URL=postgresql://${db_user}:${db_pwd}@${db_host}:${db_port}/${db_name}
+DATABASE_URL=postgresql+psycopg2://${db_user}:${db_pwd}@${db_host}:${db_port}/${db_name}
 ADMIN_KEY=${admin_key}
 EOF
 chmod 600 /etc/pundit.env
